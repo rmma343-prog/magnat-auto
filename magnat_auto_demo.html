@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>MAGNAT AUTO — Автомобілі</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#15171a;--gold:#c8a45d;--muted:#a6a6a6;--line:#292b2f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 20px 18px;background:linear-gradient(145deg,#202226,#0d0e10);border-bottom:1px solid var(--line)}
+.brand{font-size:25px;letter-spacing:5px;font-weight:800}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:5px}
+main{padding:20px;max-width:760px;margin:auto;padding-bottom:90px}
+h1{font-size:26px;margin:12px 0 8px}h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);line-height:1.5}
+.hero{padding:22px;border:1px solid #55462d;border-radius:18px;background:radial-gradient(circle at 90% 10%,#55452a 0,#24201a 32%,#151619 75%);margin-bottom:22px}
+.hero p{color:#d1c5ae;line-height:1.5}.gold{color:var(--gold)}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#111;padding:12px 16px;border-radius:10px;font-weight:700;display:inline-block;text-decoration:none;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--gold)}.btn.dark{background:#202226;color:white;border-color:#444}
+.search{width:100%;padding:13px;border-radius:10px;background:#17191c;border:1px solid var(--line);color:white;margin:10px 0 15px;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{padding:8px 12px;border:1px solid #444;border-radius:30px;background:#17191c;color:#ddd;cursor:pointer}.chip.active{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo{height:150px;background:linear-gradient(135deg,#30343a,#111);display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px}
+.photo img{width:100%;height:100%;object-fit:cover}.carbody{padding:14px}.car h3{margin:0 0 8px;font-size:17px}.spec{color:var(--muted);font-size:13px;line-height:1.6}.price{color:var(--gold);font-size:19px;font-weight:800;margin:10px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111216;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#aaa;font-size:12px;padding:7px;cursor:pointer}nav button.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}.detailbox{background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:14px;margin:12px 0}
+a{color:var(--gold)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+footer{padding:20px;color:#777;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="brand">MAGNAT <span>AUTO</span></div><div class="sub">АВТОМОБІЛІ З ПРОБІГОМ · ОДЕСА</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="gold">ПРЕМІАЛЬНИЙ АВТОПІДБІР</div><h1>Знайдіть авто, яке вам до душі</h1><p>Підберемо автомобіль під ваші побажання. Переглядайте каталог та зв’яжіться з менеджером.</p><button class="btn" onclick="showPage('catalog')">Переглянути каталог</button></div>
+ <h2>Чому MAGNAT AUTO</h2><div class="detailbox"><b class="gold">Перевірені пропозиції</b><p class="muted">Допоможемо з вибором та відповімо на ваші запитання.</p></div>
+ <div class="detailbox"><b class="gold">Зручний зв’язок</b><p class="muted">Зателефонуйте або напишіть нам у Telegram.</p><div class="actions"><a class="btn secondary" href="tel:+380989477429">Зателефонувати</a><a class="btn dark" href="https://t.me/magnatauto" target="_blank">Telegram</a></div></div>
+</section>
+<section id="catalog" class="page">
+ <h1>Каталог автомобілів</h1><p class="muted">Демонстраційні оголошення — не реальні пропозиції автосалону.</p>
+ <input id="search" class="search" placeholder="Пошук за маркою або моделлю…" oninput="renderCars()">
+ <div class="filters"><button class="chip active" onclick="setFilter('Усі',this)">Усі</button><button class="chip" onclick="setFilter('BMW',this)">BMW</button><button class="chip" onclick="setFilter('Mercedes-Benz',this)">Mercedes-Benz</button><button class="chip" onclick="setFilter('Toyota',this)">Toyota</button></div>
+ <div id="cars" class="grid"></div>
+</section>
+<section id="favorites" class="page"><h1>Обране</h1><p class="muted">Збережені вами автомобілі.</p><div id="favcars" class="grid"></div></section>
+<section id="contacts" class="page"><h1>Контакти</h1><div class="detailbox"><h2>MAGNAT AUTO</h2><p class="muted">Люстдорфська дорога, 92В<br>Одеса, Україна</p><p><a href="tel:+380989477429">+380 98 947 74 29</a><br><a href="tel:+380964270470">+380 96 427 04 70</a></p><div class="actions"><a class="btn" href="https://t.me/magnatauto" target="_blank">Написати в Telegram</a><a class="btn secondary" href="https://www.instagram.com/magnatauto_trade/" target="_blank">Instagram</a></div></div><p class="muted">Графік роботи уточнюйте у менеджера.</p></section>
+<section id="detail" class="page"><button class="btn dark" onclick="showPage('catalog')">← До каталогу</button><div id="detailcontent"></div></section>
+</main>
+<nav><button class="active" data-page="home" onclick="showPage('home',this)">⌂<br>Головна</button><button data-page="catalog" onclick="showPage('catalog',this)">▦<br>Каталог</button><button data-page="favorites" onclick="showPage('favorites',this)">♡<br>Обране</button><button data-page="contacts" onclick="showPage('contacts',this)">◎<br>Контакти</button></nav>
+<footer>© MAGNAT AUTO · Демонстраційна версія</footer>
+<script>
+const cars=[
+{id:1,brand:'BMW',model:'5 Series',year:2020,engine:'2.0 л · Бензин',gear:'Автомат',price:'$28 500',img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80'},
+{id:2,brand:'Mercedes-Benz',model:'E-Class',year:2019,engine:'2.0 л · Дизель',gear:'Автомат',price:'€27 900',img:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80'},
+{id:3,brand:'Toyota',model:'Camry',year:2021,engine:'2.5 л · Бензин',gear:'Автомат',price:'$24 800',img:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80'}];
+let filter='Усі',favs=[];
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let n=document.querySelector('nav [data-page="'+id+'"]');if(n)n.classList.add('active')}if(id==='favorites')renderFavs();window.scrollTo(0,0)}
+function setFilter(f,b){filter=f;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCars()}
+function card(c){return `<article class="car"><div class="photo"><img src="${c.img}" alt="${c.brand} ${c.model}" onerror="this.parentNode.textContent='Фото автомобіля'"></div><div class="carbody"><h3>${c.brand} ${c.model}</h3><div class="spec">${c.year} · ${c.engine}<br>${c.gear}</div><div class="price">${c.price}</div><div class="actions"><button class="btn" onclick="detail(${c.id})">Детальніше</button><button class="btn secondary" onclick="toggleFav(${c.id})">${favs.includes(c.id)?'♥':'♡'}</button></div></div></article>`}
+function renderCars(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('cars').innerHTML=cars.filter(c=>(filter==='Усі'||c.brand===filter)&&(c.brand+' '+c.model).toLowerCase().includes(q)).map(card).join('')||'<p class="muted">Нічого не знайдено.</p>'}
+function renderFavs(){document.getElementById('favcars').innerHTML=cars.filter(c=>favs.includes(c.id)).map(card).join('')||'<p class="muted">Поки що тут немає збережених авто.</p>'}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];renderCars();renderFavs()}
+function detail(id){let c=cars.find(x=>x.id===id);document.getElementById('detailcontent').innerHTML=`<h1>${c.brand} ${c.model}</h1><div class="photo" style="height:210px"><img src="${c.img}" alt="${c.brand} ${c.model}"></div><div class="price">${c.price}</div><div class="detailbox"><h2>Характеристики</h2><p class="muted">Рік: ${c.year}<br>Двигун: ${c.engine}<br>Коробка передач: ${c.gear}<br>Марка: ${c.brand}<br>Модель: ${c.model}</p></div><div class="detailbox"><h2>Зацікавив автомобіль?</h2><p class="muted">Зв’яжіться з менеджером, щоб уточнити наявність та домовитися про перегляд.</p><div class="actions"><a class="btn" href="tel:+380989477429">Зателефонувати</a><a class="btn secondary" href="https://t.me/magnatauto" target="_blank">Написати в Telegram</a><a class="btn dark" href="https://t.me/magnatauto" target="_blank">Записатися на перегляд</a></div></div>`;showPage('detail')}
+renderCars();
+</script>
+</body></html>
