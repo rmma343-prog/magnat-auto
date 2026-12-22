@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGNAT AUTO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c0d0f;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px;background:#171719;border-bottom:1px solid #b99858}
+h1,h2{color:#d4b16b}
+header h1{letter-spacing:5px;margin:0}
+main{padding:20px;max-width:700px;margin:auto;padding-bottom:90px}
+.hero,.card{background:#191a1d;border:1px solid #39332a;border-radius:15px;padding:20px;margin:15px 0}
+p{color:#bbb;line-height:1.6}
+button{background:#c9a45e;color:#111;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;margin:5px;cursor:pointer}
+nav{position:fixed;bottom:0;background:#171719;width:100%;display:flex;justify-content:space-around;padding:12px 0}
+nav button{background:transparent;color:#d4b16b}
+.page{display:none}.page.active{display:block}
+.car{background:#202125;border-radius:12px;padding:15px;margin:12px 0}
+.price{color:#d4b16b;font-size:21px;font-weight:bold}
+a{color:#d4b16b}
+</style>
+</head>
+<body>
+<header><h1>MAGNAT AUTO</h1><p>АВТОМОБІЛІ · ОДЕСА</p></header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h1>Знайдіть автомобіль своєї мрії</h1>
+<p>Ласкаво просимо до MAGNAT AUTO. Переглядайте автомобілі та обирайте найкращий для себе.</p>
+<button onclick="show('catalog')">Переглянути каталог</button>
+</div>
+<h2>Чому MAGNAT AUTO?</h2>
+<p>Допоможемо підібрати автомобіль та відповімо на ваші запитання.</p>
+</section>
+<section id="catalog" class="page">
+<h2>Каталог автомобілів</h2>
+<p>Демонстраційні оголошення — не реальні автомобілі в наявності.</p>
+<div id="cars"></div>
+</section>
+<section id="favorites" class="page">
+<h2>Обране</h2>
+<div id="fav"></div>
+</section>
+<section id="contacts" class="page">
+<h2>Контакти</h2>
+<div class="card">
+<p>MAGNAT AUTO</p>
+<p>Люстдорфська дорога, 92В<br>Одеса, Україна</p>
+<p><a href="tel:+380989477429">+380 98 947 74 29</a></p>
+<p><a href="tel:+380964270470">+380 96 427 04 70</a></p>
+<button onclick="location.href='https://t.me/magnatauto'">Telegram</button>
+</div>
+</section>
+</main>
+<nav>
+<button onclick="show('home')">Головна</button>
+<button onclick="show('catalog')">Каталог</button>
+<button onclick="show('favorites')">Обране</button>
+<button onclick="show('contacts')">Контакти</button>
+</nav>
+<script>
+const cars=[
+{n:'BMW 5 Series',y:2020,p:'$28 500'},
+{n:'Mercedes-Benz E-Class',y:2019,p:'€27 900'},
+{n:'Toyota Camry',y:2021,p:'$24 800'}
+];
+let favorites=[];
+function show(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='favorites')renderFav();
+}
+function renderCars(){
+document.getElementById('cars').innerHTML=cars.map((c,i)=>
+`<div class="car"><h2>${c.n}</h2><p>Рік випуску: ${c.y}</p><div class="price">${c.p}</div><button onclick="toggle(${i})">♡ В обране</button><button onclick="alert('Зверніться до менеджера MAGNAT AUTO')">Детальніше</button></div>`
+).join('');
+}
+function toggle(i){
+if(favorites.includes(i))favorites=favorites.filter(x=>x!==i);
+else favorites.push(i);
+renderFav();
+}
+function renderFav(){
+document.getElementById('fav').innerHTML=favorites.length?favorites.map(i=>`<div class="car"><h2>${cars[i].n}</h2><p>${cars[i].p}</p></div>`).join(''):'<p>Поки що немає обраних автомобілів.</p>';
+}
+renderCars();
+</script>
+</body>
+</html>
